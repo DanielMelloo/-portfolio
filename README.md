@@ -1,41 +1,42 @@
-# Daniel Mello Portfolio
+# Daniel Mello · Portfólio
 
-Este é o repositório do site de portfólio pessoal de Daniel Mello.
+Site pessoal com projetos, habilidades e contato.
+🔗 https://danielmelloo.github.io/-portfolio/
 
-## Descrição
+## Estrutura
 
-Este site foi desenvolvido para apresentar os projetos e qualificações de Daniel Mello, um programador e desenvolvedor FullStack. O site é voltado para exibir informações sobre o autor, seus projetos e suas habilidades em programação.
+```
+index.html        início: introdução, sobre, habilidades e contato
+projetos.html     todos os projetos, com filtros por área
+css/style.css
+js/data.js        conteúdo (projetos, contatos, seções); edite aqui para atualizar o site
+js/main.js        tema, busca, partículas, habilidades e filtros
+js/icones.js      ícones das redes sociais
+js/particles.min.js
+fonts/            Poppins (woff2, auto-hospedada)
+icons/            ícones de tecnologias (devicon)
+assets/           imagens
+```
 
-## Tecnologias utilizadas
+## Adicionar um projeto
 
-- HTML5
-- CSS3
-- JavaScript
-- Particles.js (biblioteca para efeitos de partículas no fundo do site)
+Inclua um objeto em `PROJETOS`, em `js/data.js`. Ele aparece na página de projetos, nos filtros e na busca.
+Projetos com `destaque: true` também aparecem na página inicial.
 
-## Como usar
+## Rodar localmente
 
-1. Faça o download ou clone este repositório.
-2. Abra o arquivo `index.html` em um navegador web.
+Os scripts são módulos ES, que não funcionam abrindo o arquivo direto (`file://`). Use um servidor:
 
-## Estrutura do diretório
+```bash
+python -m http.server 8000
+```
 
-- `index.html`: arquivo HTML principal do site.
-- `style.css`: arquivo CSS para estilização do site.
-- `icons`: diretório contendo ícones utilizados no site.
-- `particles`: diretório contendo arquivos relacionados ao efeito de partículas no fundo do site.
-- `script.js`: arquivo JavaScript com funcionalidades adicionais do site.
+## Atalhos
 
-## Contribuindo
+- `/` ou `Ctrl+K`: abre a busca (digite `.` para listar tudo)
+- Setas e `Enter`: navegam pelos resultados
 
-Este projeto foi desenvolvido como um portfólio pessoal, portanto, não aceitamos contribuições externas no momento.
+## Créditos
 
-## Autor
-
-- Nome: Daniel Mello
-- Website: [Portfólio](https://www.danielmello.tech)
-- GitHub: [github.com/DanielMelloo](https://github.com/DanielMelloo)
-
-## Licença
-
-Este projeto está licenciado sob a Licença MIT. Consulte o arquivo [LICENSE](LICENSE) para obter mais informações.
+Ícones de tecnologias: [devicon](https://devicon.dev) (MIT). Ícones de redes: [simple-icons](https://simpleicons.org) (CC0).
+Partículas: [particles.js de Marc Bruederlin](https://github.com/marcbruederlin/particles.js) (MIT).

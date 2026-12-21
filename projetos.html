@@ -1,328 +1,94 @@
 <!DOCTYPE html>
-<html lang="pt-br">
-
+<html lang="pt-BR">
 <head>
-    <meta charset="UTF-8">
-    <title>Daniel Mello</title>
-    <meta http-equiv="X-UA-Compatible" content="IE=edge">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/normalize/5.0.0/normalize.min.css">
-    <link rel="stylesheet" href="./style.css">
-    <link rel="icon" type="image/x-icon" href="./icons/favicon.ico">
-
-    <script src='https://cdnjs.cloudflare.com/ajax/libs/particlesjs/2.2.3/particles.min.js'></script>
-    <script src="./particles/particles.js" defer></script>
-    <script src="./script.js" defer></script>
-
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Projetos · Daniel Mello</title>
+  <meta name="description" content="Projetos de Daniel Mello: web, backend, infraestrutura, sistemas embarcados com ESP32 e algoritmos.">
+  <meta property="og:title" content="Projetos · Daniel Mello">
+  <meta property="og:type" content="website">
+  <meta property="og:image" content="assets/specmatch.webp">
+  <meta name="theme-color" content="#1f6fb0">
+  <link rel="icon" href="icons/favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="fonts/poppins-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="fonts/poppins-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <script>
+    try {
+      const t = localStorage.getItem("theme");
+      if (t === "light" || (!t && matchMedia("(prefers-color-scheme: light)").matches)) document.documentElement.classList.add("light-mode");
+    } catch (e) {}
+  </script>
+  <link rel="stylesheet" href="css/style.css">
+  <script src="js/particles.min.js" defer></script>
+  <script type="module" src="js/main.js"></script>
 </head>
-
 <body>
+  <a class="skip" href="#conteudo">Pular para o conteúdo</a>
+  <canvas class="background" aria-hidden="true"></canvas>
 
-    <div class="app">
+  <div class="app">
+    <header class="header">
+      <div class="menu-circle" aria-hidden="true"></div>
+      <a class="brand" href="index.html">Daniel Mello</a>
 
-        <div class="header">
+      <div class="search-bar" role="search">
+        <label class="sr-only" for="search-bar-input">Pesquisar projetos e seções</label>
+        <input id="search-bar-input" type="search" placeholder="Pesquisar" autocomplete="off"
+               role="combobox" aria-expanded="false" aria-controls="search-results" aria-autocomplete="list">
+        <kbd class="kbd" aria-hidden="true">/</kbd>
+        <ul id="search-results" class="search-results" role="listbox" hidden></ul>
+      </div>
 
-            <div class="menu-circle"></div>
-          
-            <div class="header-menu" id="headerMenu">
-              <a class="menu-link is-active" href="./index">Página Inicial</a>
-            </div>
-          
-            <div class="search-bar" id="search-bar">
-              <input id="search-bar-input" type="text" placeholder="Pesquisar">
-            </div>
-          
-            <button style="border: none;" class="dark-light">
-              <svg viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5" fill="none" stroke-linecap="round" stroke-linejoin="round">
-                <path d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z" />
-              </svg>
-            </button>
-          
+      <button class="dark-light" type="button" aria-label="Alternar tema claro e escuro" aria-pressed="false">
+        <svg viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5" fill="none" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z" />
+        </svg>
+      </button>
+    </header>
+
+    <div class="wrapper">
+      <nav class="left-side" aria-label="Navegação principal">
+        <div class="side-wrapper">
+          <div class="side-title">Principais</div>
+          <div class="side-menu">
+            <a href="index.html">
+              <svg viewBox="0 0 512 512" fill="currentColor" aria-hidden="true"><path d="M0 0h128v128H0zM192 0h128v128H192zM384 0h128v128H384zM0 192h128v128H0zM192 192h128v128H192zM384 192h128v128H384zM0 384h128v128H0zM192 384h128v128H192zM384 384h128v128H384z"/></svg>
+              Página inicial
+            </a>
+            <a href="projetos.html" aria-current="page">
+              <svg viewBox="0 0 512 512" fill="currentColor" aria-hidden="true"><circle cx="295.1" cy="327.3" r="111"/><path d="M471.9 338.3V163.1H296.7v41.2a123.1 123.1 0 01121.3 122.9c0 3.7-.2 7.4-.5 11zM172.1 327.3a123.2 123.2 0 01100.6-121L195.1 73.8 40.1 338.3h132.5c-.3-3.6-.5-7.3-.5-11z"/></svg>
+              Projetos
+            </a>
+          </div>
         </div>
-        
-        <div class="wrapper">
-
-            <div class="left-side">
-
-                <div class="side-wrapper">
-
-                    <div class="side-title">Principais</div>
-
-                    <div class="side-menu">
-
-                        <a href="./index.html">
-
-                            <svg viewBox="0 0 512 512">
-                                <g xmlns="http://www.w3.org/2000/svg" fill="currentColor">
-                                    <path
-                                        d="M0 0h128v128H0zm0 0M192 0h128v128H192zm0 0M384 0h128v128H384zm0 0M0 192h128v128H0zm0 0"
-                                        data-original="#bfc9d1" />
-                                </g>
-                                <path xmlns="http://www.w3.org/2000/svg" d="M192 192h128v128H192zm0 0"
-                                    fill="currentColor" data-original="#82b1ff" />
-                                <path xmlns="http://www.w3.org/2000/svg"
-                                    d="M384 192h128v128H384zm0 0M0 384h128v128H0zm0 0M192 384h128v128H192zm0 0M384 384h128v128H384zm0 0"
-                                    fill="currentColor" data-original="#bfc9d1" />
-                            </svg>
-                            Página Inicial
-                        </a>
-
-                    </div>
-
-                </div>
-
-                <div class="side-wrapper">
-
-                    <div class="side-title">Categorias</div>
-
-                    <div class="side-menu">
-
-                        <a href="./projetos.html">
-
-                            <svg viewBox="0 0 512 512" fill="currentColor">
-                                <circle cx="295.099" cy="327.254" r="110.96" transform="rotate(-45 295.062 327.332)" />
-                                <path
-                                    d="M471.854 338.281V163.146H296.72v41.169a123.1 123.1 0 01121.339 122.939c0 3.717-.176 7.393-.5 11.027zM172.14 327.254a123.16 123.16 0 01100.59-120.915L195.082 73.786 40.146 338.281H172.64c-.325-3.634-.5-7.31-.5-11.027z" />
-                            </svg>
-                            Projetos
-                        </a>
-
-                    </div>
-
-                </div>
-
-                <div class="side-wrapper">
-
-                    <div class="side-title">Contatos</div>
-
-                    <div class="side-menu">
-
-                        <a href="https://www.instagram.com/engenheiro_nao_dorme" target="_blank" rel="noopener noreferrer">
-                            <img class="icons" src="icons/instagram-icon.png" alt="Instagram">
-                            Instagram
-                        </a>
-
-
-                        <a href="https://github.com/DanielMelloo" target="_blank" rel="noopener noreferrer">
-                            <img class="icons" src="icons/github-icon.png" alt="GitHub">
-                            GitHub
-                        </a>
-
-                        <a href="https://www.linkedin.com/in/daniel-melloo/" target="_blank" rel="noopener noreferrer">
-                            <img class="icons" src="icons/linkedin-icon.png" alt="Linkedin">
-                            Linkedin
-                        </a>
-
-
-                    </div>
-
-                </div>
-
-            </div>
-
-            <div class="main-container">
-
-                <div id="no-results-message-outter">
-                    <p id="no-results-message">Nenhum resultado encontrado</p>
-                </div>
-                <ul id="projects-list"></ul>
-
-
-                <div class="main-header" id="header-menu">
-                    <!-- <a class="menu-link-main" href="#">Página Inicial</a> -->
-                    <div class="header-menu">
-                        <a class="main-header-link is-active" href="#">Destaques</a>
-                        <a class="main-header-link" href="#">Todos</a>
-                        <!-- <a class="main-header-link" href="#">Recursos Adicionais</a> -->
-                    </div>
-
-                </div>
-
-                <div class="main-content">
-
-                    <div class="flip-card">
-
-                        <a href="https://danielmellodev.pythonanywhere.com" target="_blank" rel="noopener noreferrer">
-
-                            <div class="flip-card-inner">
-
-                                <div class="flip-card-front" style="background-image: var(--backgroundFade), url('./assets/landing-page.jpg');">
-
-                                    <h1>E-COMMERCE</h1>
-
-                                </div>
-
-                                <div class="flip-card-back">
-
-                                    <h1>E-COMMERCE</h1>
-
-                                    <h3>
-                                        Um e-commerce feito em django
-                                    </h3>
-
-                                    
-                                    <h3>
-                                        Clique para visualizar
-                                    </h3>
-
-                                </div>
-
-                            </div>
-
-                        </a>
-
-                    </div>
-
-                    
-                    <div class="flip-card">
-
-                        <a href="https://danielmelloo.github.io/Domino-game/" target="_blank" rel="noopener noreferrer">
-
-                            <div class="flip-card-inner">
-
-                                <div class="flip-card-front" style="background-image: var(--backgroundFade), url('./assets/dominoh.jpg');">
-
-                                    <h1>Dominoh</h1>
-
-                                </div>
-
-                                <div class="flip-card-back">
-
-                                    <h1>Dominoh</h1>
-
-                                    <h3>
-                                        Um dominó feito usando HTML, CSS, e JavaScript.
-                                    </h3>
-                                    <h3>
-                                        O projeto projeto desenvolvivo em grupo e conta com duas IAs que podem jogar 
-                                        contra o jogador ou entre si.
-                                    </h3>
-
-                                    
-                                    <h3>
-                                        Clique para visualizar
-                                    </h3>
-
-                                </div>
-
-                            </div>
-
-                        </a>
-
-                    </div>
-
-                    <!-- <div class="flip-card">
-
-                        <a href="" target="_blank" rel="noopener noreferrer">
-
-                            <div class="flip-card-inner">
-
-                                <div class="flip-card-front">
-
-                                    <h1>E-COMMERCE</h1>
-
-                                </div>
-
-                                <div class="flip-card-back">
-
-                                    <h1>E-COMMERCE</h1>
-
-                                    <h3>
-                                        Um e-commerce feito em django
-                                    </h3>
-
-                                </div>
-
-                            </div>
-
-                        </a>
-
-                    </div>
-
-                    <div class="flip-card">
-
-                        <a href="" target="_blank" rel="noopener noreferrer">
-
-                            <div class="flip-card-inner">
-
-                                <div class="flip-card-front">
-
-                                    <h1>E-COMMERCE</h1>
-
-                                </div>
-
-                                <div class="flip-card-back">
-
-                                    <h1>E-COMMERCE</h1>
-
-                                    <h3>
-                                        Um e-commerce feito em django
-                                    </h3>
-
-                                </div>
-
-                            </div>
-
-                        </a>
-
-                    </div>
-
-                    <div class="flip-card">
-
-                        <a href="" target="_blank" rel="noopener noreferrer">
-
-                            <div class="flip-card-inner">
-
-                                <div class="flip-card-front">
-
-                                    <h1>E-COMMERCE</h1>
-
-                                </div>
-
-                                <div class="flip-card-back">
-
-                                    <h1>E-COMMERCE</h1>
-
-                                    <h3>
-                                        Um e-commerce feito em django
-                                    </h3>
-
-                                </div>
-
-                            </div>
-
-                        </a>
-
-                    </div> -->
-
-                    <!-- <img class="img-src-project" src="" loading="lazy" alt="project1" /> -->
-
-
-                    <div class="img-content">
-
-                        <div class="soon">
-                            Em breve
-                        </div>
-                        
-                    </div>
-                    <!-- 
-                    <div class="img-content">
-
-                        <div class="soon">
-                            Em breve
-                        </div>
-
-                    </div> -->
-
-                </div>
-            </div>
-
+        <div class="side-wrapper">
+          <div class="side-title">Contatos</div>
+          <div class="side-menu" data-contatos></div>
         </div>
+      </nav>
+
+      <main class="main-container" id="conteudo">
+        <div class="main-header">
+          <div class="header-menu" role="tablist" aria-label="Quais projetos mostrar">
+            <button class="main-header-link is-active" role="tab" aria-selected="true" data-aba="destaques">Destaques</button>
+            <button class="main-header-link" role="tab" aria-selected="false" data-aba="todos">Todos</button>
+            <a class="main-header-link so-mobile" href="index.html">Início</a>
+          </div>
+        </div>
+
+        <div class="main-content" id="scroller" tabindex="-1">
+          <div class="projetos-topo">
+            <h1>Projetos</h1>
+            <div class="filtros" role="group" aria-label="Filtrar por área" data-filtros></div>
+          </div>
+          <p class="contagem" aria-live="polite" data-contagem></p>
+          <div class="grade-projetos" data-grade></div>
+          <footer class="rodape">© <span data-ano></span> Daniel Mello</footer>
+        </div>
+      </main>
     </div>
+  </div>
 
-    <canvas class="background"></canvas>
-    
+  <div class="toast" role="status" aria-live="polite" hidden></div>
 </body>
-
 </html>
