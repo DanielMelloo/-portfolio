@@ -54,7 +54,6 @@ export const PROJETOS = [
     descricao: "Cardápio interativo, carrinho, pagamento por Pix pela API da EFí, acompanhamento do pedido e painel administrativo para várias unidades.",
     categorias: ["backend", "web", "infra"],
     stack: ["Python", "Flask", "MySQL", "Pix (EFí)"],
-    codigo: GH + "Lanches-da-Op",
   },
   {
     id: "dana-biofeed",
@@ -85,7 +84,6 @@ export const PROJETOS = [
     descricao: "Motor de regras por equipamento e turno, fila com status, editor WYSIWYG com calibração em milímetros e impressão de alta precisão sobre etiquetas pré-impressas.",
     categorias: ["desktop", "backend"],
     stack: ["Python", "PyWebView", "Qt"],
-    codigo: GH + "TagQueue",
   },
   {
     id: "afterlife",
